@@ -1,10 +1,6 @@
 ---
 deployment:
   tasks:
-    # For subdomain testing, change the path below to your subdomain's document root
-    # e.g. /home/hararmzn/test.hararmfi.com/
-    # For the final main domain, change it to /home/hararmzn/public_html/
     - export DEPLOYPATH=/home/hararmzn/test.hararmfi.com/
-    - /bin/mkdir -p $DEPLOYPATH
-    - /bin/cp -Rf * $DEPLOYPATH
-    - /bin/cp -f .htaccess $DEPLOYPATH
+    - /bin/cp -R * $DEPLOYPATH
+    - /bin/cp .htaccess $DEPLOYPATH
