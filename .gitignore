@@ -1,0 +1,15 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Environment & local files
+.env
+.env.local
+*.log
+.DS_Store
+
+# Runtime uploaded news images & data (keep folder structure)
+public/uploads/
+public/api/news-data.json
+public/api/config.php

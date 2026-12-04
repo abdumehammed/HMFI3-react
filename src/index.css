@@ -1,0 +1,405 @@
+/* Sticky Navbar & Language Pill */
+.nav-bar {
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: #ffffff;
+}
+
+.navbar-nav .nav-link.active {
+  font-weight: 600;
+}
+
+.lang-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 50rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background-color: #f8f9fa;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.lang-pill:hover {
+  background-color: #eef1f4;
+  border-color: #de6726;
+}
+
+button#open-modal,
+.modal-content button[type='submit'] {
+  padding: 8px 18px;
+  background-color: #de6726;
+  color: white;
+  border: none;
+  border-radius: 50rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+button#open-modal:hover,
+.modal-content button[type='submit']:hover {
+  background-color: #218838;
+  transform: translateY(-1px);
+}
+
+.logo {
+  max-width: 100px;
+}
+
+@media (max-width: 768px) {
+  .logo {
+    max-width: 76px;
+  }
+}
+
+/* Modal */
+.modal-overlay {
+  display: flex;
+  position: fixed;
+  z-index: 100000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.modal-overlay .modal-content {
+  background-color: white;
+  padding: 24px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 550px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+}
+
+.modal-overlay .close {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+  margin-top: -10px;
+}
+
+.modal-overlay form {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-overlay label,
+.modal-overlay input {
+  margin-top: 10px;
+}
+
+.modal-overlay input {
+  padding: 8px 12px;
+  margin-top: 5px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+#results {
+  margin-top: 20px;
+}
+
+/* Hero Slider */
+.simple-slider {
+  position: relative;
+  margin: auto;
+  overflow: hidden;
+  background: #111;
+}
+
+.simple-slider .slides img {
+  width: 100%;
+  height: 540px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .simple-slider .slides img {
+    height: 380px;
+  }
+}
+
+.hero-slide {
+  display: none;
+  position: relative;
+}
+
+.hero-slide.active {
+  display: block;
+  animation: hmfiFade 0.6s ease;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.5) 55%, rgba(15, 23, 42, 0.2) 100%);
+  display: flex;
+  align-items: center;
+}
+
+.hero-caption {
+  max-width: 650px;
+  color: #ffffff;
+}
+
+.cta-banner {
+  background: linear-gradient(135deg, #16243d 0%, #0f172a 100%);
+  border-radius: 16px;
+}
+
+@keyframes hmfiFade {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.simple-slider button.prev,
+.simple-slider button.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.45);
+  color: white;
+  border: none;
+  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 10;
+  transition: background-color 0.2s ease;
+}
+
+.simple-slider .prev {
+  left: 16px;
+}
+
+.simple-slider .next {
+  right: 16px;
+}
+
+.simple-slider button.prev:hover,
+.simple-slider button.next:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.slider-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.slider-dot.active {
+  background: #de6726;
+  transform: scale(1.25);
+}
+
+/* Card & Section Polish */
+.feature-item,
+.service-item,
+.counter-item,
+.card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 12px;
+}
+
+.feature-item:hover,
+.service-item:hover,
+.counter-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* About Page Tabs */
+.tab-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  padding-bottom: 1rem;
+}
+
+.tab-button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 50rem;
+  cursor: pointer;
+  background-color: #343a40;
+  color: #fff;
+  transition: background-color 0.2s ease;
+}
+
+.tab-button.active {
+  background-color: #de6726;
+}
+
+/* Testimonial Carousel */
+.testimonial-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.testimonial-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.testimonial-slide {
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.testimonial-item {
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* Modern Subpage Header & Articles */
+.page-hero {
+  background: linear-gradient(135deg, #16243d 0%, #0f172a 100%);
+  padding: 2.75rem 0 2.25rem;
+}
+
+.core-value-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  border-left: 3px solid #de6726;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.saving-article h2,
+.saving-article h3,
+.saving-article h4,
+.islamic-article h1,
+.islamic-article h2,
+.islamic-article h3 {
+  color: #16243d;
+  margin-top: 1.25rem;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+.saving-article p,
+.saving-article li,
+.islamic-article p,
+.islamic-article li {
+  line-height: 1.75;
+  color: #334155;
+}
+
+.islamic-article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.islamic-article table th,
+.islamic-article table td {
+  border: 1px solid #dee2e6;
+  padding: 10px 14px;
+  vertical-align: top;
+}
+
+.islamic-article table th {
+  background-color: #16243d;
+  color: #ffffff;
+}
+
+.loan-search-box {
+  border-radius: 50rem;
+  padding-left: 42px;
+}
+
+.loan-search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+  pointer-events: none;
+}
+
+.accordion-item {
+  border-radius: 10px !important;
+  overflow: hidden;
+  margin-bottom: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: rgba(222, 103, 38, 0.08);
+  color: #de6726;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+/* Professional Uniform Image Sizing */
+.service-item .service-img img {
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.team-item .team-img img {
+  height: 240px;
+  width: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.testimonial-item img {
+  min-height: 220px;
+  max-height: 260px;
+  width: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.accordion-body img {
+  width: 100% !important;
+  max-height: 280px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  display: block;
+}
