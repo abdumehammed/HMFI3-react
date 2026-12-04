@@ -1,6 +1,7 @@
+
 ---
 deployment:
   tasks:
     - export DEPLOYPATH=/home/hararmzn/test.hararmfi.com/
-    - /bin/cp -R * $DEPLOYPATH
-    - /bin/cp .htaccess $DEPLOYPATH
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -a dist/. $DEPLOYPATH
